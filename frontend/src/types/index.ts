@@ -25,6 +25,8 @@ export interface Preset {
   name: string;
   label: string;
   description: string;
+  sceneDescription: string;
+  observationPoints: string[];
   params: Partial<SimParams>;
   particleCount: number;
   initialConfig: 'dam' | 'drop' | 'fountain' | 'wave';

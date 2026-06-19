@@ -45,22 +45,58 @@ function onDt(e: Event) {
 <template>
   <div class="w-72 bg-gray-800 rounded-lg border border-gray-700 p-4 flex flex-col gap-4 overflow-auto h-full">
     <!-- Presets -->
-    <div>
-      <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">预设场景</h3>
-      <div class="grid grid-cols-2 gap-2">
-        <button
-          v-for="preset in PRESETS"
-          :key="preset.name"
-          @click="selectPreset(preset)"
-          class="text-xs px-2 py-2 rounded transition text-left"
-          :class="store.currentPreset.name === preset.name
-            ? 'bg-blue-600 text-white'
-            : 'bg-gray-700 text-gray-300 hover:bg-gray-600'"
-        >
-          {{ preset.label }}
-        </button>
+    <div class="space-y-3">
+      <div>
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">预设场景</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="preset in PRESETS"
+            :key="preset.name"
+            @click="selectPreset(preset)"
+            class="text-xs px-2 py-2 rounded transition text-left"
+            :class="store.currentPreset.name === preset.name
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'"
+          >
+            {{ preset.label }}
+          </button>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">{{ store.currentPreset.description }}</p>
       </div>
-      <p class="text-xs text-gray-500 mt-1">{{ store.currentPreset.description }}</p>
+
+      <!-- Scene Detail -->
+      <div class="bg-gray-900 rounded-lg p-3 space-y-2">
+        <h4 class="text-xs font-semibold text-blue-400 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          场景说明
+        </h4>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          {{ store.currentPreset.sceneDescription }}
+        </p>
+      </div>
+
+      <!-- Observation Points -->
+      <div class="bg-gray-900 rounded-lg p-3 space-y-2">
+        <h4 class="text-xs font-semibold text-green-400 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+          推荐观察重点
+        </h4>
+        <ul class="space-y-1.5">
+          <li
+            v-for="(point, index) in store.currentPreset.observationPoints"
+            :key="index"
+            class="text-xs text-gray-400 flex items-start gap-2"
+          >
+            <span class="text-green-400 mt-0.5 flex-shrink-0">•</span>
+            <span class="leading-relaxed">{{ point }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <!-- Controls -->
